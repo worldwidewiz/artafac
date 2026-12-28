@@ -22,6 +22,22 @@ The public repositories provide reusable system and UI-building material. The pr
 6. **Interoperability.** Independent implementations should validate and exchange artifacts consistently.
 7. **Capture before curation.** Ingestion should be fast; sorting and enrichment can happen progressively.
 8. **Separate structure from storage.** Artifact records reference media locations; media storage can change without changing the artifact's identity.
+9. **Mobile-data-first (MDF™).** Responsive web design is assumed. MDF governs how much data is transferred, when, and to which device. It is a delivery and resource-management requirement, not a layout rule.
+
+## Mobile-data-first (MDF™)
+
+Artafac must account for people opening the same artwork across multiple devices and network conditions, often on metered or limited mobile data.
+
+- **Progressive perception.** Show useful visual feedback early. Progressive JPEG is encouraged where appropriate; modern formats and media-specific alternatives are welcome when they improve delivery.
+- **Right-sized variants.** Provide appropriately sized previews and renditions. Do not send original-resolution media to a small screen by default.
+- **Intentional escalation.** Load thumbnails/previews first. Defer large images, video, audio, and downloadable originals until needed or explicitly requested.
+- **No surprise transfers.** Avoid autoplay, eager prefetching, and background downloads of large assets. Make expensive actions clear to the user.
+- **Cross-device awareness.** A phone, tablet, and desktop may request different renditions of the same asset. Device-specific delivery must not create different artifact identities or duplicate canonical content.
+- **Cache and resume intelligently.** Use standard HTTP caching and validators, support resumable delivery where practical, and avoid downloading unchanged resources again.
+- **Respect constrained connections.** Adapt to available network signals and user preferences where possible, while remaining functional when those signals are missing or unreliable.
+- **Preserve access to originals.** Efficient previews must not replace or degrade the canonical source. Full-resolution access remains available when requested.
+
+MDF acceptance testing should record transfer size and request behavior, not merely whether a page looks responsive. Test first visits and repeat visits across phone/tablet/desktop profiles, constrained connections, interrupted transfers, and explicit full-resolution requests.
 
 ## Initial development priorities
 
@@ -31,6 +47,7 @@ The public repositories provide reusable system and UI-building material. The pr
 - Build a Python reference validator and conformance fixtures.
 - Define the reusable UI template and independent consumer behavior.
 - Test capture, review, export, and round-trip workflows, including incomplete and ambiguous inputs.
+- Define MDF media renditions, delivery budgets, cache behavior, and multi-device acceptance tests.
 
 ## Status
 

@@ -6,11 +6,11 @@ Artafac defines the artifact model, user-facing presentation patterns, schemas, 
 
 ## Repository roles
 
-- **[artafac](https://github.com/worldwidewiz/artafac)** — the system: specification, schemas, reference implementation, validation, documentation, and reusable UI/presentation template.
-- **artafac-ast** — the media asset template: reusable structure and conventions for describing, packaging, and presenting media assets. This is a template, not the private collection of the artist's media.
-- **artafac-tja** — planned private TJArt collection/repository. It will hold artifact records and references/links to media, not the media binaries themselves.
+- **[artafac](https://github.com/worldwidewiz/artafac)** — the system and UI template: specification, schemas, reference implementation, validation, documentation, and reusable presentation.
+- **[artafac-ast](https://github.com/worldwidewiz/artafac-ast)** — general placeholder assets (AST) used only as needed to design, build, and test the UI. These are fixtures, not the artist's real content or a canonical media library.
+- **artafac-tja** — planned private TJArt working repository, forked from the template as the starting point for real content. Its artifact records will reference media by links/locations; the repository is not intended to become a media-binary store.
 
-The repositories are intentionally separated so the standard and templates can be public and reusable while an artist's collection and unpublished work remain private.
+The public repositories provide reusable system and UI-building material. The private fork is where the artist can develop the actual collection without exposing unpublished work.
 
 ## Core principles
 

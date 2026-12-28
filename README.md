@@ -1,42 +1,41 @@
 # Artafac
 
-**A portable, agent-first format for artworks and their associated media, context, and provenance.**
+**The system and UI template for portable, agent-first artwork artifacts.**
 
-Artafac treats an artwork as a portable artifact: a stable identity with structured metadata and references to one or more media resources. An artifact can be minimal or richly documented, while remaining usable by people, software, and independent AI agents.
+Artafac defines the artifact model, user-facing presentation patterns, schemas, reference tooling, and conformance expectations. It is designed to work independently of any particular website, model provider, hosting company, or database.
 
-## Project goals
+## Repository roles
 
-- Keep artwork records portable and independent of any website, platform, or model provider.
-- Support progressive enrichment, from a simple image and date to richer media and contextual material.
-- Preserve original media and artist-authored content.
-- Distinguish artist-authored material from agent-generated suggestions and annotations.
-- Make validation, exchange, and round-trip behavior deterministic.
-- Keep capture and review friction low.
+- **[artafac](https://github.com/worldwidewiz/artafac)** — the system: specification, schemas, reference implementation, validation, documentation, and reusable UI/presentation template.
+- **artafac-ast** — the media asset template: reusable structure and conventions for describing, packaging, and presenting media assets. This is a template, not the private collection of the artist's media.
+- **artafac-tja** — planned private TJArt collection/repository. It will hold artifact records and references/links to media, not the media binaries themselves.
 
-## Repositories
+The repositories are intentionally separated so the standard and templates can be public and reusable while an artist's collection and unpublished work remain private.
 
-- **artafac** — the open specification, schemas, reference implementation, documentation, and conformance tests.
-- **artafac-ast** — companion repository. Its precise scope and naming will be documented here once confirmed; no artwork or private source media should be added until its visibility and rights are reviewed.
-
-## Current status
-
-Early development. The initial milestone is to audit the existing design decisions, formalize the artifact identity and Level 0–2 model, and establish fixtures and deterministic validation.
-
-Nothing in this repository should be treated as a stable release until a versioned specification and conformance suite are published.
-
-## Design principles
+## Core principles
 
 1. **Portable by default.** No mandatory service, database, hosting provider, or AI vendor.
-2. **Progressive complexity.** A minimal artifact remains valid; richer features are additive.
-3. **Preserve provenance.** Never silently replace source media or artist-authored content with generated material.
-4. **Human authority.** Agent output is clearly identified and reviewable.
-5. **Interoperability over convenience.** Independent implementations should produce compatible results.
-6. **Capture before curation.** Ingestion should be fast; sorting and enrichment can happen progressively.
+2. **Progressive complexity.** A minimal artifact remains valid; richer media and context can be added progressively.
+3. **Preserve originals.** Source media and artist-authored content are never silently replaced by generated material.
+4. **Clear provenance.** Artist-authored, imported, and agent-generated content must be distinguishable.
+5. **Human authority.** Agent suggestions remain reviewable and do not become artist intent without approval.
+6. **Interoperability.** Independent implementations should validate and exchange artifacts consistently.
+7. **Capture before curation.** Ingestion should be fast; sorting and enrichment can happen progressively.
+8. **Separate structure from storage.** Artifact records reference media locations; media storage can change without changing the artifact's identity.
 
-## Development
+## Initial development priorities
 
-The initial implementation is being designed around JSON metadata, JSON Schema, a Python reference validator, and automated conformance tests. These are implementation choices, not requirements that every consumer use Python or JSON internally.
+- Formalize the Level 0–2 artifact model.
+- Define stable IDs, versioning, media references, provenance, rights, and annotations.
+- Publish JSON Schemas and deterministic validation rules.
+- Build a Python reference validator and conformance fixtures.
+- Define the reusable UI template and independent consumer behavior.
+- Test capture, review, export, and round-trip workflows, including incomplete and ambiguous inputs.
 
-## License
+## Status
 
-License selection is pending. Do not assume that repository visibility grants rights to reuse any artwork, media, or contributed material.
+Early development. Repository contents are not a stable release until a versioned specification and conformance suite are published.
+
+## Licensing and rights
+
+License selection is pending. Public repository visibility does not grant rights to reuse any artwork or media. Artwork and media rights must be explicit and independently recorded.

@@ -22,7 +22,7 @@ The public repositories provide reusable system and UI-building material. The pr
 6. **Interoperability.** Independent implementations should validate and exchange artifacts consistently.
 7. **Capture before curation.** Ingestion should be fast; sorting and enrichment can happen progressively.
 8. **Separate structure from storage.** Artifact records reference media locations; media storage can change without changing the artifact's identity.
-9. **Mobile-data-first (MDF™).** Responsive web design is assumed. MDF governs how much data is transferred, when, and to which device. It is a delivery and resource-management requirement, not a layout rule.
+9. **Mobile-data-first (MDF™).** Responsive web design is assumed. MDF governs how much data is transferred, when, and to which device. It is a delivery and resource-management requirement, not a layout rule. See the [Mobile Data First project](https://github.com/worldwidewiz/mobile-data-first).
 
 ## Mobile-data-first (MDF™)
 
